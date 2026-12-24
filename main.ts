@@ -1,5 +1,5 @@
-// Tideward Isles hand-in: copy game/ and screenshots/ to the output
-// directory and write the dossier the judge reads, using the kit library.
+// Tideward Isles hand-in, revised after playtest: copy game/ and
+// screenshots/ to the output and write the dossier with the kit library.
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
