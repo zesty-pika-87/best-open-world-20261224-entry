@@ -1,0 +1,28 @@
+// Procedural Web Audio: pickup chimes, delivery fanfare, engine hum.
+export function createAudio() {
+  let ctx = null, muted = false;
+  function ensure() {
+    if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { ctx = null; } }
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function tone(freq, dur, type = 'sine', gain = 0.08, delay = 0) {
+    if (muted || !ensure()) return;
+    const t = ctx.currentTime + delay;
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(gain, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g).connect(ctx.destination);
+    osc.start(t); osc.stop(t + dur + 0.02);
+  }
+  return {
+    unlock: ensure,
+    toggleMute() { muted = !muted; return muted; },
+    coin: () => { tone(988, 0.12); tone(1319, 0.18, 'sine', 0.07, 0.07); },
+    discover: () => { tone(659, 0.16); tone(880, 0.22, 'sine', 0.07, 0.1); },
+    deliver: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.24, 'triangle', 0.09, i * 0.11)),
+    board: () => tone(392, 0.14, 'triangle', 0.08),
+    win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, 0.4, 'triangle', 0.1, i * 0.16)),
+  };
+}
