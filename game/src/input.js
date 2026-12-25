@@ -1,4 +1,4 @@
-// Keyboard, mouse waypoint and touch buttons mapped to named actions.
+// Keyboard and mouse input mapped to named courier actions.
 export function createInput(canvas, onWaypoint) {
   const keys = new Set();
   const pressed = new Set();
@@ -11,7 +11,10 @@ export function createInput(canvas, onWaypoint) {
   addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
   canvas.addEventListener('pointerdown', (e) => {
     const r = canvas.getBoundingClientRect();
-    onWaypoint((e.clientX - r.left) * (canvas.width / r.width), (e.clientY - r.top) * (canvas.height / r.height));
+    onWaypoint(
+      (e.clientX - r.left) * (canvas.width / r.width),
+      (e.clientY - r.top) * (canvas.height / r.height),
+    );
   });
   const down = (...names) => names.some((n) => keys.has(n));
   return {
@@ -25,6 +28,7 @@ export function createInput(canvas, onWaypoint) {
       return { x: x / len, y: y / len, moving: x !== 0 || y !== 0 };
     },
     sprint: () => down('shift'),
+    boost: () => down(' '),
     justPressed(name) { const hit = pressed.has(name); pressed.delete(name); return hit; },
     clearPressed: () => pressed.clear(),
     pressForTest(name) { pressed.add(name); },
