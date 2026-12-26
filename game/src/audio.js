@@ -1,4 +1,5 @@
-// Procedural Web Audio: chimes, fanfares, boost whoosh, gull cries.
+// Procedural Web Audio: chimes, fanfares, boost whoosh, gull cries,
+// live-event alert, ferry horn and paint-shop pop (v3).
 export function createAudio() {
   let ctx = null, muted = false;
   function ensure() {
@@ -32,5 +33,9 @@ export function createAudio() {
     talk: () => { tone(740, 0.09, 'triangle', 0.06); tone(880, 0.1, 'triangle', 0.06, 0.09); },
     buy: () => [784, 1047, 1319].forEach((f, i) => tone(f, 0.2, 'triangle', 0.08, i * 0.09)),
     win: () => [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, 0.42, 'triangle', 0.1, i * 0.16)),
+    eventAlert: () => [880, 880, 1175].forEach((f, i) => tone(f, 0.16, 'square', 0.035, i * 0.13)),
+    ferryHorn: () => { tone(196, 0.7, 'triangle', 0.1); tone(147, 0.7, 'triangle', 0.07, 0.05); },
+    paintPop: () => tone(520, 0.14, 'sine', 0.08, 0, 980),
+    rivalWin: () => [784, 988, 1319].forEach((f, i) => tone(f, 0.18, 'triangle', 0.08, i * 0.09)),
   };
 }

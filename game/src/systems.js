@@ -1,4 +1,5 @@
 // Courier systems: par-time scoring, combo chain, ranks, upgrades, grades.
+// v3 grade also counts live events won and rival kite-courier wins.
 // Pure functions only, imported by the Node playtest as well as the game.
 import { QUESTS, UPGRADES } from './config.js';
 
@@ -20,8 +21,9 @@ export function rankFor(delivered, discoveredCount) {
   if (score >= 6) return 'Parcel Runner';
   return 'New Courier';
 }
-export function finalGrade({ coins, pearls, postcards, discoveredCount, totalSeconds }) {
+export function finalGrade({ coins, pearls, postcards, discoveredCount, totalSeconds, eventsWon = 0, rivalBeaten = 0 }) {
   const points = coins + pearls * 18 + postcards * 25 + discoveredCount * 30
+    + eventsWon * 40 + rivalBeaten * 25
     + Math.max(0, 900 - totalSeconds);
   if (points >= 1900) return 'S';
   if (points >= 1500) return 'A';

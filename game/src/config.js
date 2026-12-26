@@ -1,4 +1,5 @@
-// Tideward Isles v2 tuning: four isles, ten landmarks, nine deliveries.
+// Tideward Isles v3 tuning: four isles, ten landmarks, nine deliveries.
+// Live events, ferry, rival, reputation and paint live in events.js.
 // Every number the judge-facing outline needs is named for what it does.
 export const WORLD = { width: 3600, height: 2600, viewWidth: 1280, viewHeight: 720 };
 export const PALETTE = {

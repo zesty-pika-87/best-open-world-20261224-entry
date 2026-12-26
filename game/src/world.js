@@ -46,6 +46,11 @@ export const VILLAGER_LINES = [
   'Gull Islet has no bridge. That is the whole point of a boat.',
   'Turtles gather near Turtle Harbor at dusk. Lovely, that.',
   'The sun kite must reach Coral Village before the festival!',
+  'The ferry loops Village, Harbor, Ember — press F at a dock bell!',
+  'Live events pay rush rates. The red beacon is worth the detour!',
+  'That rival kite-courier races every parcel. Beat her for ¢30!',
+  'Isles remember kind couriers. Trusted hearts ride the ferry cheap!',
+  'Press C to repaint your scooter and boat. Sunset Gold is fastest-looking.',
 ];
 function scatterHouses(rng, cx, cy, count, spread) {
   const houses = [];
